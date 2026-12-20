@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.next
+.git
+.turbo
+evals/report
+e2e/test-results
+graphify-out

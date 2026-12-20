@@ -1,0 +1,16 @@
+{
+  "name": "@opspilot/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "eslint .",
+    "build": "tsc --noEmit -p tsconfig.json",
+    "screenshots": "tsx screenshots.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0"
+  }
+}

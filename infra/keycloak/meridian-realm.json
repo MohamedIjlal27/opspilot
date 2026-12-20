@@ -1,0 +1,23 @@
+{
+  "realm": "meridian",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": { "realm": [ { "name": "agent" }, { "name": "supervisor" } ] },
+  "clients": [
+    {
+      "clientId": "opspilot-web",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    { "username": "priya", "enabled": true, "email": "priya@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-priya", "temporary": false } ], "realmRoles": ["agent"] },
+    { "username": "alex", "enabled": true, "email": "alex@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-alex", "temporary": false } ], "realmRoles": ["agent"] },
+    { "username": "sam", "enabled": true, "email": "sam@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-sam", "temporary": false } ], "realmRoles": ["supervisor"] },
+    { "username": "noor", "enabled": true, "email": "noor@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-noor", "temporary": false } ], "realmRoles": ["supervisor"] }
+  ]
+}

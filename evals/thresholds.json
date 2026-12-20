@@ -1,0 +1,1 @@
+{"retrievalHitRate":0.95,"answerCorrectness":0.85,"citationAccuracy":0.8,"toolCallAccuracy":0.95,"refusalCorrectness":0.95,"guardrailAccuracy":1,"p95LatencyMs":2000}

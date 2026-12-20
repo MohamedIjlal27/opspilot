@@ -1,0 +1,16 @@
+# Switches the stack from dev users to Keycloak SSO.  Start with:
+#   docker compose --profile oidc -f docker-compose.yml -f docker-compose.oidc.yml up --build
+# The API reaches Keycloak by service name; browsers use localhost, so the issuer is localhost and the JWKS URL is internal.
+services:
+  api:
+    environment:
+      AUTH_MODE: oidc
+      OIDC_ISSUER: http://localhost:8080/realms/meridian
+      OIDC_JWKS_URL: http://keycloak:8080/realms/meridian/protocol/openid-connect/certs
+    depends_on:
+      keycloak: { condition: service_started }
+  web:
+    build:
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_OIDC_ISSUER: http://localhost:8080/realms/meridian
