@@ -15,7 +15,7 @@
     }
   ],
   "users": [
-    { "username": "priya", "enabled": true, "email": "priya@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-priya", "temporary": false } ], "realmRoles": ["agent"] },
+    { "username": "layla", "enabled": true, "email": "layla@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-layla", "temporary": false } ], "realmRoles": ["agent"] },
     { "username": "alex", "enabled": true, "email": "alex@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-alex", "temporary": false } ], "realmRoles": ["agent"] },
     { "username": "sam", "enabled": true, "email": "sam@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-sam", "temporary": false } ], "realmRoles": ["supervisor"] },
     { "username": "noor", "enabled": true, "email": "noor@meridian.test", "credentials": [ { "type": "password", "value": "dev-only-noor", "temporary": false } ], "realmRoles": ["supervisor"] }

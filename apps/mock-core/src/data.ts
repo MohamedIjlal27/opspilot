@@ -2,7 +2,7 @@
 export const customers = [
   { id: 'C-1001', name: 'Amira Haddad', segment: 'retail', email: 'amira.haddad@example.test', phone: '+971-50-555-0101', accountNumber: 'MB00-4417-1100-2201', openedOn: '2019-03-14' },
   { id: 'C-1002', name: 'Tomas Weber', segment: 'premier', email: 'tomas.weber@example.test', phone: '+971-50-555-0102', accountNumber: 'MB00-4417-1100-2202', openedOn: '2015-11-02' },
-  { id: 'C-1003', name: 'Priya Nair', segment: 'retail', email: 'priya.nair@example.test', phone: '+971-50-555-0103', accountNumber: 'MB00-4417-1100-2203', openedOn: '2021-06-30' },
+  { id: 'C-1003', name: 'Layla Nair', segment: 'retail', email: 'layla.nair@example.test', phone: '+971-50-555-0103', accountNumber: 'MB00-4417-1100-2203', openedOn: '2021-06-30' },
 ];
 
 export const cards = [

@@ -16,7 +16,7 @@ export const Roles = (...roles: Role[]) => SetMetadata('roles', roles);
 export const CurrentUser = createParamDecorator((_d: unknown, ctx: ExecutionContext): AuthUser => ctx.switchToHttp().getRequest().user);
 
 // Dev-mode identities (AUTH_MODE=dev). The header names a user; there is no secret, so it is refused in production.
-const DEV_USERS: Record<string, Role> = { priya: 'agent', alex: 'agent', sam: 'supervisor', noor: 'supervisor' };
+const DEV_USERS: Record<string, Role> = { layla: 'agent', alex: 'agent', sam: 'supervisor', noor: 'supervisor' };
 
 export interface AuthConfig {
   mode: 'oidc' | 'dev';

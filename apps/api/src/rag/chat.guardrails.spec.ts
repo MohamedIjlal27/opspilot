@@ -12,7 +12,7 @@ import { StubLlm } from '../llm/stub';
 import type { Toolbox } from '../tools/toolbox';
 
 const embedder = new HashEmbedder();
-const agent = { id: 'priya', role: 'agent' as const };
+const agent = { id: 'layla', role: 'agent' as const };
 let db: Db;
 let retriever: Retriever;
 

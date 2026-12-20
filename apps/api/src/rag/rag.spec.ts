@@ -16,7 +16,7 @@ const POLICIES = resolve(__dirname, '../../../../data/policies');
 const embedder = new HashEmbedder();
 let db: Db;
 let retriever: Retriever;
-const agent = { id: 'priya', role: 'agent' as const };
+const agent = { id: 'layla', role: 'agent' as const };
 const noTools = { specsFor: () => [], call: async () => { throw new Error('no tools'); } } as unknown as Toolbox;
 
 beforeAll(async () => {

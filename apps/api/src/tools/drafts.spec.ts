@@ -18,7 +18,7 @@ function setup() {
   const sink = { createDraft: async (d: unknown) => (created.push(d), { id: 7, status: 'pending', risk: 'normal', summary: 's' } as never) };
   return { drafts: new DraftTools(core, sink), created, sent };
 }
-const user = { id: 'priya', role: 'agent' as const };
+const user = { id: 'layla', role: 'agent' as const };
 
 describe('draft tools', () => {
   it('creates a pending draft and performs reads only', async () => {

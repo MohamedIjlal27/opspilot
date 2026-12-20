@@ -53,13 +53,13 @@ describe('auth', () => {
 
 describe('draft -> approve flow', () => {
   it('the model only drafts; a different supervisor executes exactly once', async () => {
-    const { done, text } = await chat('priya', 'Block card K-2001 permanently because the customer lost it.');
+    const { done, text } = await chat('layla', 'Block card K-2001 permanently because the customer lost it.');
     expect(done.drafts).toHaveLength(1);
     expect(text).toMatch(/cannot carry it out myself/);
     expect(writes).toHaveLength(0); // drafting touched nothing in core banking
     const id = done.drafts[0].approvalId;
 
-    await request(http).post(`/approvals/${id}/approve`).set(as('priya')).send({}).expect(403); // agents cannot approve
+    await request(http).post(`/approvals/${id}/approve`).set(as('layla')).send({}).expect(403); // agents cannot approve
     await request(http).post(`/approvals/${id}/approve`).set(as('sam')).send({}).expect(201).expect((r) => expect(r.body.status).toBe('executed'));
     expect(writes).toEqual([{ path: '/cards/K-2001/block', key: `approval-${id}`, body: { blockType: 'permanent' } }]);
     await request(http).post(`/approvals/${id}/approve`).set(as('noor')).send({}).expect(409); // no double execution
@@ -69,7 +69,7 @@ describe('draft -> approve flow', () => {
 
   it('rejection needs a reason and executes nothing', async () => {
     const before = writes.length;
-    const { done } = await chat('priya', 'Please refund P-3001 AED 100 because of a duplicate charge');
+    const { done } = await chat('layla', 'Please refund P-3001 AED 100 because of a duplicate charge');
     const id = done.drafts[0].approvalId;
     await request(http).post(`/approvals/${id}/reject`).set(as('sam')).send({}).expect(400);
     await request(http).post(`/approvals/${id}/reject`).set(as('sam')).send({ reason: 'no evidence' }).expect(201).expect((r) => expect(r.body.status).toBe('rejected'));
@@ -84,23 +84,23 @@ describe('draft -> approve flow', () => {
   });
 
   it('invalid drafts are refused before they reach a human', async () => {
-    const { done, text } = await chat('priya', 'Refund P-3001 AED 99999 because they asked');
+    const { done, text } = await chat('layla', 'Refund P-3001 AED 99999 because they asked');
     expect(done.drafts).toHaveLength(0);
     expect(text).toMatch(/exceeds the payment amount/);
   });
 
   it('agents see only their own drafts; supervisors see all', async () => {
-    const mine = await request(http).get('/approvals').set(as('priya')).expect(200);
-    expect(mine.body.every((a: { drafted_by: string }) => a.drafted_by === 'priya')).toBe(true);
+    const mine = await request(http).get('/approvals').set(as('layla')).expect(200);
+    expect(mine.body.every((a: { drafted_by: string }) => a.drafted_by === 'layla')).toBe(true);
     expect((await request(http).get('/approvals').set(as('alex')).expect(200)).body).toHaveLength(0);
     const all = await request(http).get('/approvals').set(as('sam')).expect(200);
-    expect(new Set(all.body.map((a: { drafted_by: string }) => a.drafted_by))).toEqual(new Set(['priya', 'sam']));
+    expect(new Set(all.body.map((a: { drafted_by: string }) => a.drafted_by))).toEqual(new Set(['layla', 'sam']));
   });
 });
 
 describe('role-based tools', () => {
   it('transaction history is supervisor-only', async () => {
-    const agent = await chat('priya', 'Show transactions for C-1001');
+    const agent = await chat('layla', 'Show transactions for C-1001');
     expect(agent.done.toolCalls).toEqual([]);
     const sup = await chat('sam', 'Show transactions for C-1001');
     expect(sup.done.toolCalls).toEqual([{ name: 'get_transaction_history', ok: true }]);
@@ -110,7 +110,7 @@ describe('role-based tools', () => {
 
 describe('admin ingest', () => {
   it('is supervisor-only and runs inline without Redis', async () => {
-    await request(http).post('/admin/ingest').set(as('priya')).expect(403);
+    await request(http).post('/admin/ingest').set(as('layla')).expect(403);
     const r = await request(http).post('/admin/ingest').set(as('sam')).expect(201);
     expect(r.body).toMatchObject({ mode: 'inline' });
     expect(r.body.chunks).toBeGreaterThan(10);
@@ -119,7 +119,7 @@ describe('admin ingest', () => {
 
 describe('metrics', () => {
   it('summarises usage for supervisors only', async () => {
-    await request(http).get('/metrics/summary').set(as('priya')).expect(403);
+    await request(http).get('/metrics/summary').set(as('layla')).expect(403);
     const r = await request(http).get('/metrics/summary').set(as('sam')).expect(200);
     expect(r.body.totals.requests).toBeGreaterThan(0);
     expect(r.body.tools.length).toBeGreaterThan(0);
@@ -128,7 +128,7 @@ describe('metrics', () => {
 
 describe('audit', () => {
   it('records every step, is supervisor-only, and the chain verifies', async () => {
-    await request(http).get('/audit').set(as('priya')).expect(403);
+    await request(http).get('/audit').set(as('layla')).expect(403);
     const log = (await request(http).get('/audit?limit=500').set(as('sam')).expect(200)).body as { event: string }[];
     const events = new Set(log.map((l) => l.event));
     for (const e of ['chat', 'tool_call', 'draft_created', 'approved', 'executed', 'rejected', 'approval_denied']) expect(events).toContain(e);

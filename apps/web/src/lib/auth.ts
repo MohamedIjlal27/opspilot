@@ -3,7 +3,7 @@ import { UserManager } from 'oidc-client-ts';
 export const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 const ISSUER = process.env.NEXT_PUBLIC_OIDC_ISSUER;
 export const DEV_USERS = [
-  { id: 'priya', role: 'agent' },
+  { id: 'layla', role: 'agent' },
   { id: 'alex', role: 'agent' },
   { id: 'sam', role: 'supervisor' },
   { id: 'noor', role: 'supervisor' },
@@ -27,7 +27,7 @@ export async function authHeaders(): Promise<Record<string, string>> {
     return u && !u.expired ? { Authorization: `Bearer ${u.access_token}` } : {};
   }
   // Dev mode only: the API accepts this header when AUTH_MODE=dev and refuses it in production.
-  return { 'x-dev-user': localStorage.getItem('opspilot.user') ?? 'priya' };
+  return { 'x-dev-user': localStorage.getItem('opspilot.user') ?? 'layla' };
 }
 
 export async function api(path: string, init: RequestInit = {}) {

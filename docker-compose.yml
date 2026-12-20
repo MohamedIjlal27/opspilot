@@ -53,7 +53,7 @@ services:
     depends_on: [api]
     ports: ["3000:3000"]
 
-  # Profile "oidc": Keycloak with the Meridian realm preloaded (users priya/alex = agent, sam/noor = supervisor).
+  # Profile "oidc": Keycloak with the Meridian realm preloaded (users layla/alex = agent, sam/noor = supervisor).
   keycloak:
     profiles: ["oidc"]
     image: quay.io/keycloak/keycloak:26.0

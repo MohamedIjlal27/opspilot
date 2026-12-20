@@ -38,7 +38,7 @@ describe('usage and cost', () => {
 
   it('aggregates per conversation and overall', async () => {
     const u = new UsageService(db);
-    const base = { userId: 'priya', provider: 'stub', model: 'stub', refused: false, fallback: null, reason: null };
+    const base = { userId: 'layla', provider: 'stub', model: 'stub', refused: false, fallback: null, reason: null };
     await u.record({ ...base, conversationId: 'c1', inputTokens: 100, outputTokens: 20, latencyMs: 10 });
     await u.record({ ...base, conversationId: 'c1', inputTokens: 50, outputTokens: 10, latencyMs: 30, refused: true, reason: 'NO_SUPPORT' });
     await u.record({ ...base, conversationId: 'c2', inputTokens: 10, outputTokens: 5, latencyMs: 20, fallback: 'OUTPUT_CHECK' });

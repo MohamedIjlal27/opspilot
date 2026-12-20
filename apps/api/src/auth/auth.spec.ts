@@ -14,7 +14,7 @@ const bearer = (t: string) => ({ authorization: `Bearer ${t}` });
 describe('OIDC token verification', () => {
   it('maps realm roles to an app role, supervisor outranking agent', async () => {
     const { sign, auth } = await setup();
-    expect(await auth.authenticate(bearer(await sign({ preferred_username: 'priya', realm_access: { roles: ['agent', 'offline_access'] } })))).toEqual({ id: 'priya', role: 'agent' });
+    expect(await auth.authenticate(bearer(await sign({ preferred_username: 'layla', realm_access: { roles: ['agent', 'offline_access'] } })))).toEqual({ id: 'layla', role: 'agent' });
     expect(await auth.authenticate(bearer(await sign({ preferred_username: 'sam', realm_access: { roles: ['agent', 'supervisor'] } })))).toEqual({ id: 'sam', role: 'supervisor' });
   });
 

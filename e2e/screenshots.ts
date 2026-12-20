@@ -19,7 +19,7 @@ async function main() {
     await page.getByRole('button', { name: 'Ask' }).click();
   };
 
-  const agent = await as('priya');
+  const agent = await as('layla');
   await agent.goto('/');
   await ask(agent, 'How many days do I have to dispute an international transaction fee?');
   await agent.getByText('60 days').first().waitFor();
